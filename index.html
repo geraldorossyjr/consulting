@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Back Your Time — 12-Week Coaching Program</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0f1117;
+      --muted:   #5a6072;
+      --accent:  #2563eb;
+      --accent-dark: #1d4ed8;
+      --gold:    #f59e0b;
+      --bg:      #ffffff;
+      --surface: #f8f9fc;
+      --border:  #e4e7ef;
+      --radius:  12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+      background: linear-gradient(160deg, #eef3ff 0%, #ffffff 55%);
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      max-width: 820px;
+      margin: 0 auto 1.5rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 1rem 2.25rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.12s;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .price-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .price-note strong { color: var(--ink); }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-heading {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* ── BENEFITS ── */
+    .benefits { background: var(--bg); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .benefit-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      background: #dbeafe;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .benefit-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .benefit-card p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── WHAT YOU GET ── */
+    .offer { background: var(--surface); }
+    .offer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 700px) { .offer-inner { grid-template-columns: 1fr; } }
+    .offer-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .offer-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 1rem;
+    }
+    .check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .check svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 2.5; }
+    .offer-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .offer-box .price {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: var(--ink);
+    }
+    .offer-box .price sup { font-size: 1.6rem; vertical-align: super; }
+    .offer-box .price-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .offer-box .btn-primary { width: 100%; text-align: center; display: block; }
+    .offer-box .guarantee {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--bg); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+    .testimonial-body {
+      font-size: 0.97rem;
+      color: var(--ink);
+      line-height: 1.7;
+      flex: 1;
+    }
+    .testimonial-body::before { content: "\201C"; }
+    .testimonial-body::after  { content: "\201D"; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-name { font-weight: 700; font-size: 0.95rem; }
+    .author-title { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(135deg, #1e3a8a 0%, var(--accent) 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .final-cta .section-heading { color: #fff; }
+    .final-cta p { color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 2.5rem; font-size: 1.05rem; }
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent-dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 1rem 2.25rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.18s, transform 0.12s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { background: #f0f4ff; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ── SIGNUP MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .modal h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .modal p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; }
+    .form-group input, .form-group select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.18s;
+    }
+    .form-submit:hover { background: var(--accent-dark); }
+    .form-disclaimer { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 4rem 1.25rem 3.5rem; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Your Name Coaching</a>
+  <a href="#" class="nav-cta" onclick="openModal()">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">12-Week Private Coaching Program</div>
+  <h1>Stop Running Your Business.<br><span>Start Owning It.</span></h1>
+  <p>A high-touch coaching program for business owners who are ready to reclaim their time, build systems that scale, and finally step out of the day-to-day grind.</p>
+  <div class="hero-cta-group">
+    <a href="#" class="btn-primary" onclick="openModal()">Claim Your Spot &rarr;</a>
+    <span class="price-note">One-time investment of <strong>$5,000</strong> &middot; Limited spots available</span>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+    <p class="section-label">Why This Program Works</p>
+    <h2 class="section-heading">Three things that change<br>when you work with us</h2>
+    <p class="section-sub">This isn't theory. Every week is built around actionable moves that give you hours back — immediately.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">&#8987;</div>
+        <h3>Reclaim 10+ Hours a Week</h3>
+        <p>We audit how you spend every hour and eliminate the tasks that should never be on your plate. Most clients free up a full workday within the first two weeks.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#9881;</div>
+        <h3>Build Systems That Run Without You</h3>
+        <p>You'll install simple delegation frameworks and SOPs so your team can execute at a high level — without needing you in every decision.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128200;</div>
+        <h3>Grow Revenue Without Burning Out</h3>
+        <p>When you stop being the bottleneck, growth compounds. Clients consistently see revenue increase while working fewer hours inside the business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="offer">
+  <div class="container">
+    <div class="offer-inner">
+      <div>
+        <p class="section-label">What's Included</p>
+        <h2 class="section-heading">Everything you need to buy back your time</h2>
+        <ul class="offer-list">
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            <span><strong>12 weekly 1-on-1 coaching calls</strong> — 60 minutes each, focused on your highest-leverage moves</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            <span><strong>Time-audit &amp; delegation playbook</strong> — a custom blueprint built for your specific business</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            <span><strong>Async Slack support</strong> — reach out between sessions for real-time guidance when it matters</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            <span><strong>SOP &amp; hiring templates</strong> — proven tools to document and delegate faster</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+            <span><strong>90-day freedom roadmap</strong> — a clear, prioritized plan you keep after the program ends</span>
+          </li>
+        </ul>
+      </div>
+      <div class="offer-box">
+        <div class="price"><sup>$</sup>5,000</div>
+        <div class="price-label">One-time &middot; 12 weeks &middot; Full access</div>
+        <a href="#" class="btn-primary" onclick="openModal()">Apply for a Spot</a>
+        <p class="guarantee">&#128274; Secure checkout &middot; Spots are limited</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-label">Client Results</p>
+    <h2 class="section-heading">Business owners just like you</h2>
+    <p class="section-sub">These aren't overnight success stories — they're the result of 12 focused weeks of doing the work.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-body">I was the bottleneck in every single decision. After week three I had a delegation system in place and my team was running ops without me. I got my evenings back for the first time in four years.</p>
+        <div class="testimonial-author">
+          <div class="avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah R.</div>
+            <div class="author-title">Founder, 7-figure e-commerce brand</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-body">I was skeptical because I'd tried coaching before. This was different — every session had a specific output. By week eight I had freed up 12 hours a week and hired my first COO.</p>
+        <div class="testimonial-author">
+          <div class="avatar">MT</div>
+          <div>
+            <div class="author-name">Marcus T.</div>
+            <div class="author-title">CEO, B2B SaaS company</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-body">The time-audit alone was worth the investment. I realized I was spending 60% of my week on tasks that had zero leverage. We fixed that in the first month and revenue went up 30%.</p>
+        <div class="testimonial-author">
+          <div class="avatar">JL</div>
+          <div>
+            <div class="author-name">Jessica L.</div>
+            <div class="author-title">Owner, boutique marketing agency</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container" style="text-align:center;">
+    <p class="section-label" style="color:rgba(255,255,255,0.7);">Ready to get started?</p>
+    <h2 class="section-heading">You've built something great.<br>Now let it run without you.</h2>
+    <p>Apply today and we'll set up a 30-minute call to make sure this program is the right fit — no pressure, no pitch.</p>
+    <a href="#" class="btn-white" onclick="openModal()">Apply Now &mdash; $5,000</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Your Name Coaching &middot; All rights reserved &middot; <a href="#">Privacy Policy</a></p>
+</footer>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <h2 id="modalTitle">Apply for a Spot</h2>
+    <p>Fill out the short form below and we'll be in touch within 24 hours to schedule your free strategy call.</p>
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Jane Smith" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@yourbusiness.com" required />
+      </div>
+      <div class="form-group">
+        <label for="business">What does your business do?</label>
+        <input type="text" id="business" placeholder="e.g. Digital marketing agency" required />
+      </div>
+      <div class="form-group">
+        <label for="revenue">Annual Revenue Range</label>
+        <select id="revenue" required>
+          <option value="" disabled selected>Select a range</option>
+          <option>Under $250k</option>
+          <option>$250k – $500k</option>
+          <option>$500k – $1M</option>
+          <option>$1M – $3M</option>
+          <option>$3M+</option>
+        </select>
+      </div>
+      <button type="submit" class="form-submit">Submit Application &rarr;</button>
+    </form>
+    <p class="form-disclaimer">Your information is kept private. We'll never spam you or share your data.</p>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    return false;
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Application Sent!';
+    btn.style.background = '#16a34a';
+    btn.disabled = true;
+    setTimeout(closeModal, 2200);
+  }
+</script>
+
+</body>
+</html>
